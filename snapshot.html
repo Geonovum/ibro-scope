@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="nl"><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta content="text/html; charset=utf-8" http-equiv="content-type">
-<meta name="generator" content="ReSpec 35.8.0">
+<meta name="generator" content="ReSpec 37.2.0">
 <style>
 dfn{cursor:pointer}
 .dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
@@ -16,6 +16,7 @@ dfn{cursor:pointer}
 .dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
 .dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
 .dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
 .dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
 .dfn-panel a[href]:hover{border-bottom-width:1px}
 .dfn-panel ul{padding:0}
@@ -28,12 +29,10 @@ dfn{cursor:pointer}
   
   
   
-  
-<script>document.title = respecConfig.title</script>
 <title>Scopedocument Informatiemodel IBRO</title>
   
   
-<link rel="shortcut icon" type="image/x-icon" href="https://tools.geostandaarden.nl/respec/style/logos/Geonovum.ico">
+<link rel="shortcut icon" type="image/x-icon" href="https://docs.geostandaarden.nl/media/Geonovum.ico">
   
   
   
@@ -57,13 +56,17 @@ a.bibref{text-decoration:none}
 .respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
 }
 #references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+@media (prefers-color-scheme:dark){
+#references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+}
+body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
 cite .bibref{font-style:italic}
 a[href].orcid{padding-left:4px;padding-right:4px}
 a[href].orcid>svg{margin-bottom:-2px}
 ol.tof,ul.tof{list-style:none outside none}
 .caption{margin-top:.5em;font-style:italic}
 #issue-summary>ul{column-count:2}
-#issue-summary li{list-style:none;display:inline-block}
+#issue-summary li{list-style:none}
 details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
 details.respec-tests-details>*{padding-right:2em}
 details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
@@ -72,7 +75,8 @@ details.respec-tests-details>ul{width:100%;margin-top:-.3em}
 details.respec-tests-details>li{padding-left:1em}
 .self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
 aside.example .marker>a.self-link{color:inherit}
-.header-wrapper{display:flex;align-items:baseline;position:relative;left:-.5em}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2):has(+a.self-link){position:relative;left:-.5em}
 :is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-.7em;font-size:1rem;opacity:.5}
 :is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
 :is(h2,h3)+a.self-link{top:-.2em}
@@ -83,6 +87,8 @@ dd{margin-left:0}
 @media print{
 .removeOnSave{display:none}
 }
+body:has(input[name=color-scheme][value=light]:checked),head:not(:has(meta[name=color-scheme][content~=dark]))+body{color-scheme:light}
+body:has(input[name=color-scheme][value=dark]:checked){color-scheme:dark}
 </style>
 <style id="respec-nlgov">
 img.license{float:left;padding-right:5px;background:0 0}
@@ -101,7 +107,7 @@ img.license{float:left;padding-right:5px;background:0 0}
     color: white;
     white-space: nowrap;
     z-index: 1;
-    background-color: #FF0000;
+    background-color: #EE0000;
   }
 </style>
 <script type="text/javascript">
@@ -123,10 +129,12 @@ img.license{float:left;padding-right:5px;background:0 0}
       "id": "Geonovum",
       "height": 67,
       "width": 132,
-      "url": "https://www.geonovum.nl/geo-standaarden"
+      "url": "https://www.geonovum.nl/geo-standaarden",
+      "ico": "https://docs.geostandaarden.nl/media/Geonovum.ico"
     }
   ],
   "postProcess": [
+    null,
     null
   ],
   "latestVersion": [
@@ -171,7 +179,6 @@ img.license{float:left;padding-right:5px;background:0 0}
       "vv": "Proposed recommendation",
       "def": "Recommendation",
       "ld": "Living document",
-      "basis": "Document",
       "no": "Norm",
       "st": "Standard",
       "im": "Information model",
@@ -188,7 +195,6 @@ img.license{float:left;padding-right:5px;background:0 0}
       "vv": "Versie ter vaststelling",
       "def": "Vastgestelde versie",
       "ld": "Levend document",
-      "basis": "Document",
       "no": "Norm",
       "st": "Standaard",
       "im": "Informatiemodel",
@@ -207,7 +213,6 @@ img.license{float:left;padding-right:5px;background:0 0}
       "wv": "Dit is een werkversie die op elk moment kan worden gewijzigd, verwijderd of vervangen door andere documenten. Het is geen stabiel document.",
       "cv": "Dit is een consultatieversie.",
       "vv": "Dit is de definitieve conceptversie van dit document. Wijzigingen naar aanleiding van consultaties zijn doorgevoerd.",
-      "basis": "Dit is een document zonder officiële status.",
       "ld": "Dit is een levend document dat regelmatig gewijzigd wordt."
     },
     "en": {
@@ -216,16 +221,14 @@ img.license{float:left;padding-right:5px;background:0 0}
       "wv": "This is a working draft that can be changed, removed or replaced by other documents at any time. It is not a stable document.",
       "cv": "This is a stable draft, published for public comment.",
       "vv": "This is the final draft of this document. Edits resulting from consultations have been applied.",
-      "basis": "This document has no official standing.",
       "ld": "This is a living document, which is updated regularly."
     }
   },
   "labelColor": {
     "def": "#045D9F",
-    "wv": "#FF0000",
+    "wv": "#EE0000",
     "cv": "#045D9F",
     "vv": "#045D9F",
-    "basis": "#80CC28",
     "ld": "#80CC28"
   },
   "licenses": {
@@ -233,7 +236,7 @@ img.license{float:left;padding-right:5px;background:0 0}
       "name": "Creative Commons 0 Public Domain Dedication",
       "short": "CC0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "image": "https://docs.geostandaarden.nl/media/CC-Licentie.svg"
+      "image": "https://docs.geostandaarden.nl/media/cc-zero.svg"
     },
     "cc-by": {
       "name": "Creative Commons Attribution 4.0 International Public License",
@@ -1042,7 +1045,7 @@ img.license{float:left;padding-right:5px;background:0 0}
       "id": "NLISO19119"
     },
     "NL-SBB-20241010": {
-      "title": "NNL-SBB - Standaard voor het beschrijven van begrippen",
+      "title": "NL-SBB - Standaard voor het beschrijven van begrippen",
       "href": "https://docs.geostandaarden.nl/nl-sbb/def-st-nl-sbb-20241010/",
       "status": "Vastgestelde versie",
       "publisher": "Geonovum",
@@ -1401,14 +1404,14 @@ img.license{float:left;padding-right:5px;background:0 0}
 }</script>
 <link rel="stylesheet" href="https://tools.geostandaarden.nl/respec/style/base.css"></head>
 
-<body class="h-entry informative toc-inline"><div class="head">
+<body class="h-entry informative"><div class="head">
     <a class="logo" href="https://www.geonovum.nl/geo-standaarden"><img alt="Geonovum" height="67" id="Geonovum" src="https://docs.geostandaarden.nl/media/Geonovum.svg" width="132">
   </a> <h1 id="title" class="title">Scopedocument Informatiemodel IBRO</h1>
     
     <h2>
       Geonovum Algemeen<br>
       Werkversie
-      <time class="dt-published" datetime="2025-05-15">18 mei 2026</time>
+      <time class="dt-published" datetime="2025-05-15">09 december 2026</time>
     </h2>
     <dl>
       <dt>Deze versie:</dt><dd class="status">
@@ -1436,7 +1439,9 @@ img.license{float:left;padding-right:5px;background:0 0}
       <dt>Doe mee:</dt><dd>
     <a href="https://github.com/Geonovum/ibro-scope/">GitHub Geonovum/ibro-scope</a>
   </dd><dd>
-    <a href="https://github.com/Geonovum/ibro-scope/issues/">Dien een melding in</a>
+    <a href="https://github.com/Geonovum/ibro-scope/issues/">Alle issues</a>
+  </dd><dd>
+    <a href="https://github.com/Geonovum/ibro-scope/issues/new/choose">Dien een melding in</a>
   </dd><dd>
     <a href="https://github.com/Geonovum/ibro-scope/commits/">Revisiehistorie</a>
   </dd><dd>
@@ -1614,11 +1619,9 @@ behoeve van de informatiemodellering voor de IBRO. Samen vormen deze keuzes de s
 </section><section id="afbakening"><div class="header-wrapper"><h3 id="x4-2-afbakening"><bdi class="secno">4.2 </bdi>Afbakening</h3><a class="self-link" href="#afbakening" aria-label="Permalink for Section 4.2"></a></div>
 <p>Figuur 1 toont de scope van de SOR, waar IBRO van is afgeleid: </p>
 <figure id="fig-inhoud-van-de-sor">
-    <img src="media/sor-overzicht.png">
+    <img src="media/sor-overzicht.png" alt="Inhoud van de SOR">
     <figcaption><a class="self-link" href="#fig-inhoud-van-de-sor">Figuur <bdi class="figno">1</bdi></a> <span class="fig-title">Inhoud van de SOR</span></figcaption>
-</figure>
-
-<p>De SOR, zoals beschreven in de Eisen aan model samenhangende objectenregistratie [<cite><a class="bibref" data-link-type="biblio" href="#bib-emso" title="DiS Geo: Eisen aan model samenhangende objectenregistratie">EMSO</a></cite>] (juni 2021), vormt in principe de scope van de IBRO. Het informatiemodel IBRO wordt op basis van dit DiS Geo eisen document ontwikkeld. Voortschrijdend inzicht over de inhoud dat is ontstaan sinds die tijd wordt meegenomen in de ontwikkeling van het informatiemodel voor de IBRO. </p>
+</figure><p>De SOR, zoals beschreven in de Eisen aan model samenhangende objectenregistratie [<cite><a class="bibref" data-link-type="biblio" href="#bib-emso" title="DiS Geo: Eisen aan model samenhangende objectenregistratie">EMSO</a></cite>] (juni 2021), vormt in principe de scope van de IBRO. Het informatiemodel IBRO wordt op basis van dit DiS Geo eisen document ontwikkeld. Voortschrijdend inzicht over de inhoud dat is ontstaan sinds die tijd wordt meegenomen in de ontwikkeling van het informatiemodel voor de IBRO. </p>
 </section><section id="inhoud-en-prioritering"><div class="header-wrapper"><h3 id="x4-3-inhoud-en-prioritering"><bdi class="secno">4.3 </bdi>Inhoud en prioritering</h3><a class="self-link" href="#inhoud-en-prioritering" aria-label="Permalink for Section 4.3"></a></div>
 <p>De volgende onderdelen die in het EMSO beschreven zijn vormen onderdeel van de scope van IBRO: </p>
 <ol>
@@ -1698,8 +1701,11 @@ function setupPanel() {
 }
 
 function panelListener() {
-  /** @type {HTMLElement} */
+  /** @type {HTMLElement | null} */
   let panel = null;
+  /**
+   * @param {KeyboardEvent|MouseEvent} event
+   */
   return event => {
     const { target, type } = event;
 
@@ -1707,24 +1713,34 @@ function panelListener() {
 
     // For keys, we only care about Enter key to activate the panel
     // otherwise it's activated via a click.
-    if (type === "keydown" && event.key !== "Enter") return;
+    if (
+      type === "keydown" &&
+      /** @type {KeyboardEvent} */ (event).key !== "Enter"
+    )
+      return;
 
     const action = deriveAction(event);
 
     switch (action) {
       case "show": {
         hidePanel(panel);
-        /** @type {HTMLElement} */
+        /** @type {HTMLElement | null} */
         const dfn = target.closest("dfn, .index-term");
+        if (!dfn?.id) break;
         panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
-        const coords = deriveCoordinates(event);
+        if (!panel) break;
+        const coords = deriveCoordinates(
+          /** @type {MouseEvent|KeyboardEvent} */ (event)
+        );
         displayPanel(dfn, panel, coords);
         break;
       }
       case "dock": {
-        panel.style.left = null;
-        panel.style.top = null;
-        panel.classList.add("docked");
+        if (panel) {
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("docked");
+        }
         break;
       }
       case "hide": {
@@ -1775,7 +1791,8 @@ function deriveAction(event) {
     if (hitALink) {
       return target.classList.contains("self-link") ? "hide" : "dock";
     }
-    const panel = target.closest(".dfn-panel");
+
+    const panel = /** @type {HTMLElement} */ (target.closest(".dfn-panel"));
     return panel.classList.contains("docked") ? "hide" : "none";
   }
   if (document.querySelector(".dfn-panel:not([hidden])")) {
@@ -1819,9 +1836,9 @@ function displayPanel(dfn, panel, { x, y }) {
     const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
     const newCaretOffset = left - newLeft;
     panel.style.left = `${newLeft}px`;
-    /** @type {HTMLElement} */
+    /** @type {HTMLElement | null} */
     const caret = panel.querySelector(".caret");
-    caret.style.left = `${newCaretOffset}px`;
+    if (caret) caret.style.left = `${newCaretOffset}px`;
   }
 
   // As it's a dialog, we trap focus.
@@ -1870,6 +1887,9 @@ function trapFocus(panel, dfn) {
 function createTrapListener(anchors, panel, dfn) {
   const lastIndex = anchors.length - 1;
   let currentIndex = 0;
+  /**
+   * @param {KeyboardEvent} event
+   */
   return event => {
     switch (event.key) {
       // Hitting "Tab" traps us in a nice loop around elements.
@@ -1899,7 +1919,7 @@ function createTrapListener(anchors, panel, dfn) {
   };
 }
 
-/** @param {HTMLElement} panel */
+/** @param {HTMLElement | null} panel */
 function hidePanel(panel) {
   if (!panel) return;
   panel.hidden = true;
